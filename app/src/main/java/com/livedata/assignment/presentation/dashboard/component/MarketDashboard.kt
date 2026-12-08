@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.livedata.assignment.domain.model.MarketSnapshot
+import com.livedata.assignment.presentation.dashboard.state.PriceConnectionState
 import com.livedata.assignment.ui.theme.MutedText
 import com.livedata.assignment.ui.theme.PanelBackground
 import com.livedata.assignment.ui.theme.Positive
@@ -30,7 +31,11 @@ import com.livedata.assignment.ui.theme.ScreenBackground
 import com.livedata.assignment.util.CurrencyFormatter
 
 @Composable
-internal fun MarketDashboard(market: MarketSnapshot) {
+internal fun MarketDashboard(
+    market: MarketSnapshot,
+    currentPrice: Double,
+    connectionState: PriceConnectionState,
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -50,22 +55,26 @@ internal fun MarketDashboard(market: MarketSnapshot) {
                 Text("BTC / USD  ·  Spot", color = MutedText, fontSize = 13.sp)
             }
             Spacer(modifier = Modifier.weight(1f))
-            Text(
-                text = "REST DATA",
-                color = Positive,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .background(Color(0xFF12352A), RoundedCornerShape(20.dp))
-                    .padding(horizontal = 10.dp, vertical = 7.dp),
-            )
+//            Text(
+//                text = when (connectionState) {
+//                    PriceConnectionState.CONNECTING -> "CONNECTING"
+//                    PriceConnectionState.LIVE -> "LIVE"
+//                    PriceConnectionState.RECONNECTING -> "RECONNECTING"
+//                },
+//                color = if (connectionState == PriceConnectionState.LIVE) Positive else MutedText,
+//                fontSize = 10.sp,
+//                fontWeight = FontWeight.Bold,
+//                modifier = Modifier
+//                    .background(Color(0xFF12352A), RoundedCornerShape(20.dp))
+//                    .padding(horizontal = 10.dp, vertical = 7.dp),
+//            )
         }
 
         Spacer(modifier = Modifier.height(34.dp))
-        Text("Latest candle close", color = MutedText, fontSize = 14.sp)
+        Text("Live BTC price", color = MutedText, fontSize = 14.sp)
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = CurrencyFormatter.formatUsd(market.currentPrice),
+            text = CurrencyFormatter.formatUsd(currentPrice),
             color = Color.White,
             fontSize = 38.sp,
             fontWeight = FontWeight.Bold,

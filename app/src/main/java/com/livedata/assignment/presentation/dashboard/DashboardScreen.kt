@@ -3,6 +3,7 @@ package com.livedata.assignment.presentation.dashboard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.livedata.assignment.presentation.dashboard.state.DashboardUiState
 import com.livedata.assignment.presentation.dashboard.component.ErrorContent
 import com.livedata.assignment.presentation.dashboard.component.LoadingContent
 import com.livedata.assignment.presentation.dashboard.component.MarketDashboard
@@ -17,6 +18,10 @@ fun DashboardScreen(viewModel: DashboardViewModel) {
             message = state.message,
             onRetry = viewModel::loadMarket,
         )
-        is DashboardUiState.Loaded -> MarketDashboard(market = state.market)
+        is DashboardUiState.Loaded -> MarketDashboard(
+            market = state.market,
+            currentPrice = state.livePrice ?: state.market.currentPrice,
+            connectionState = state.connectionState,
+        )
     }
 }

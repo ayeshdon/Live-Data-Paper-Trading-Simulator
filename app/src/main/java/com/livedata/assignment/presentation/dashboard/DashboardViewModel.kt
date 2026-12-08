@@ -1,32 +1,33 @@
 package com.livedata.assignment.presentation.dashboard
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.livedata.assignment.domain.model.MarketSnapshot
 import com.livedata.assignment.domain.usecase.GetMarketSnapshotUseCase
+import com.livedata.assignment.domain.usecase.ObserveLivePriceUseCase
+import com.livedata.assignment.presentation.dashboard.state.DashboardUiState
+import com.livedata.assignment.presentation.dashboard.state.PriceConnectionState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
 
-sealed interface DashboardUiState {
-    data object Loading : DashboardUiState
-    data class Loaded(val market: MarketSnapshot) : DashboardUiState
-    data class Error(val message: String) : DashboardUiState
-}
-
-class DashboardViewModel(
+@HiltViewModel
+class DashboardViewModel @Inject constructor(
     private val getMarketSnapshot: GetMarketSnapshotUseCase,
+    private val observeLivePrice: ObserveLivePriceUseCase,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<DashboardUiState>(DashboardUiState.Loading)
     val uiState: StateFlow<DashboardUiState> = _uiState.asStateFlow()
 
     init {
         loadMarket()
+        observePrices()
     }
 
     fun loadMarket() {
@@ -55,14 +56,19 @@ class DashboardViewModel(
             }
         }
     }
-}
 
-class DashboardViewModelFactory(
-    private val getMarketSnapshot: GetMarketSnapshotUseCase,
-) : ViewModelProvider.Factory {
-    @Suppress("UNCHECKED_CAST")
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        require(modelClass.isAssignableFrom(DashboardViewModel::class.java))
-        return DashboardViewModel(getMarketSnapshot) as T
+    private fun observePrices() {
+        viewModelScope.launch {
+            observeLivePrice().collect { price ->
+                _uiState.update { state ->
+                    (state as? DashboardUiState.Loaded)
+                        ?.copy(
+                            livePrice = price,
+                            connectionState = PriceConnectionState.LIVE,
+                        )
+                        ?: state
+                }
+            }
+        }
     }
 }

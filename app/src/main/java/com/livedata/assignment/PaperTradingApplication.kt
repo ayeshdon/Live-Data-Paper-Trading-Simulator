@@ -2,8 +2,10 @@ package com.livedata.assignment
 
 import android.app.Application
 import android.content.pm.ApplicationInfo
+import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
 
+@HiltAndroidApp
 class PaperTradingApplication : Application() {
     override fun onCreate() {
         super.onCreate()
