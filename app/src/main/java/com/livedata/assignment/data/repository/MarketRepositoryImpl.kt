@@ -4,8 +4,9 @@ import com.livedata.assignment.data.remote.MarketRemoteDataSource
 import com.livedata.assignment.domain.model.Candle
 import com.livedata.assignment.domain.model.MarketSnapshot
 import com.livedata.assignment.domain.repository.MarketRepository
+import javax.inject.Inject
 
-class MarketRepositoryImpl(
+class MarketRepositoryImpl @Inject constructor(
     private val remoteDataSource: MarketRemoteDataSource,
 ) : MarketRepository {
     override suspend fun getMarketSnapshot(): MarketSnapshot {
