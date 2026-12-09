@@ -12,9 +12,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.livedata.assignment.R
+import com.livedata.assignment.presentation.model.StringResource
+import com.livedata.assignment.presentation.model.UiText
+import com.livedata.assignment.presentation.util.asString
 import com.livedata.assignment.ui.theme.MutedText
 import com.livedata.assignment.ui.theme.Positive
 import com.livedata.assignment.ui.theme.ScreenBackground
+
 
 @Composable
 internal fun LoadingContent() {
@@ -27,7 +32,7 @@ internal fun LoadingContent() {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             CircularProgressIndicator(color = Positive)
             Spacer(modifier = Modifier.height(16.dp))
-            Text("Loading BTC market data…", color = MutedText)
+            Text(StringResource(R.string.loading_market_data).asString(), color = MutedText)
         }
     }
 }

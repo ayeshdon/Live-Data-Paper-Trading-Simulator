@@ -6,8 +6,10 @@ import com.livedata.assignment.data.remote.LivePriceDataSource
 import com.livedata.assignment.data.remote.MarketRemoteDataSource
 import com.livedata.assignment.data.repository.LivePriceRepositoryImpl
 import com.livedata.assignment.data.repository.MarketRepositoryImpl
+import com.livedata.assignment.data.repository.PaperTradingRepositoryImpl
 import com.livedata.assignment.domain.repository.LivePriceRepository
 import com.livedata.assignment.domain.repository.MarketRepository
+import com.livedata.assignment.domain.repository.PaperTradingRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -40,4 +42,10 @@ abstract class RepositoryModule {
     abstract fun bindLivePriceRepository(
         implementation: LivePriceRepositoryImpl,
     ): LivePriceRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPaperTradingRepository(
+        implementation: PaperTradingRepositoryImpl,
+    ): PaperTradingRepository
 }
