@@ -18,12 +18,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.livedata.assignment.R
+import com.livedata.assignment.presentation.model.StringResource
+import com.livedata.assignment.presentation.model.UiText
+import com.livedata.assignment.presentation.util.asString
 import com.livedata.assignment.ui.theme.MutedText
 import com.livedata.assignment.ui.theme.Positive
 import com.livedata.assignment.ui.theme.ScreenBackground
 
+
 @Composable
-internal fun ErrorContent(message: String, onRetry: () -> Unit) {
+internal fun ErrorContent(message: UiText, onRetry: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -33,19 +38,23 @@ internal fun ErrorContent(message: String, onRetry: () -> Unit) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = "Market data unavailable",
+                text = StringResource(R.string.market_data_unavailable_title).asString(),
                 color = Color.White,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(10.dp))
-            Text(text = message, color = MutedText, textAlign = TextAlign.Center)
+            Text(text = message.asString(), color = MutedText, textAlign = TextAlign.Center)
             Spacer(modifier = Modifier.height(20.dp))
             Button(
                 onClick = onRetry,
                 colors = ButtonDefaults.buttonColors(containerColor = Positive),
             ) {
-                Text("Try again", color = ScreenBackground, fontWeight = FontWeight.Bold)
+                Text(
+                    StringResource(R.string.try_again).asString(),
+                    color = ScreenBackground,
+                    fontWeight = FontWeight.Bold,
+                )
             }
         }
     }

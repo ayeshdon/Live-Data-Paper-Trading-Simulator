@@ -4,7 +4,9 @@ data class MarketSnapshot(
     val candles: List<Candle>,
 ) {
     init {
-        require(candles.isNotEmpty()) { "A market snapshot must contain at least one candle." }
+        if (candles.isEmpty()) {
+            throw IllegalArgumentException("Market snapshot must contain candles")
+        }
     }
 
     //get current price

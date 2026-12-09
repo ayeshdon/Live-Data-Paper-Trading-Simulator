@@ -14,10 +14,6 @@ import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Named
 
-interface LivePriceDataSource {
-    fun observePrices(): Flow<Double>
-}
-
 class BinanceWebSocketDataSource @Inject constructor(
     @param:Named("websocket") private val client: OkHttpClient,
 ) : LivePriceDataSource {
